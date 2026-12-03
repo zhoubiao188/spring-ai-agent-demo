@@ -625,7 +625,7 @@ proxy_cache off;
 
 完整源码（可直接 clone 运行）：
 
-**GitHub：** https://github.com/zhoubiao188/spring-ai-agent-demo
+**GitHub 仓库：** [https://github.com/zhoubiao188/spring-ai-agent-demo](https://github.com/zhoubiao188/spring-ai-agent-demo)
 
 项目包含：
 

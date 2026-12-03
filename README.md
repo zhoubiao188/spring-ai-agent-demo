@@ -275,7 +275,7 @@ mvn test
 
 ## 配套文章
 
-CSDN 实战文章：发布后更新。
+CSDN 实战文章：[Spring AI 1.0 实战：Spring Boot 3 + Spring Cloud Gateway + Vue 3 打造会调用工具的 AI Agent（附完整源码）](https://blog.csdn.net/qwe86314/article/details/171802994)
 
 ## License
 
