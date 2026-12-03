@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      httpclient:
+        # SSE 是长连接，给足响应超时；生产环境可按业务调整
+        response-timeout: 5m
+      routes:
+        - id: agent-service
+          uri: ${AGENT_SERVICE_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/**
+          filters:
+            # 同时存在网关 CORS 和下游 Header 时，避免重复的 CORS 响应头
+            - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin, RETAIN_UNIQUE
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - ${FRONTEND_ORIGIN:http://localhost:5173}
+              # 本地同时支持 localhost / 127.0.0.1 两种访问方式
+              - http://127.0.0.1:5173
+            allowedMethods:
+              - GET
+              - POST
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    com.cloudship.gateway: INFO
+    org.springframework.cloud.gateway: INFO

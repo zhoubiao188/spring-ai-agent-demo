@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agent-service
+  ai:
+    openai:
+      # DashScope 的 OpenAI 兼容模式；换成 OpenAI / DeepSeek 只需改这三个配置
+      base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+      api-key: ${AI_API_KEY:sk-demo-key}
+      chat:
+        options:
+          model: ${AI_MODEL:qwen-plus}
+          temperature: 0.6
+
+app:
+  # true：使用本地脚本模拟流式输出，无需 API Key
+  # false：调用真实大模型
+  demo-mode: ${DEMO_MODE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.cloudship.agent: INFO
+    org.springframework.ai: INFO
